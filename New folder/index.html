@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Her — Anniversary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg-cream: #faf8f5; --sage: #b5d4c5; --sage-light: #d4e8de; --soft-pink: #e8c4d0;
+    --dusty-rose: #c9a9b6; --deep-rose: #b76e79; --text-dark: #4a3b42; --text-light: #7a5e68;
+    --white: #ffffff; --shadow: rgba(74, 59, 66, 0.1);
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, #fdfcfa 0%, #f5f0ec 30%, #faf8f5 50%, #f0ebe5 70%, #fdfcfa 100%);
+    color: var(--text-dark); min-height: 100vh; overflow-x: hidden; position: relative;
+    -webkit-font-smoothing: antialiased; touch-action: manipulation; padding-bottom: 80px;
+  }
+  .bg-friend { position: fixed; pointer-events: none; z-index: 0; opacity: 0.08; animation: float 20s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(5deg); } }
+  @keyframes float-reverse { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(30px) rotate(-5deg); } }
+  .bg-friend:nth-child(1) { top: 5%; left: 5%; width: 100px; animation-duration: 24s; }
+  .bg-friend:nth-child(2) { top: 20%; right: 8%; width: 85px; animation-duration: 28s; animation-name: float-reverse; }
+  .bg-friend:nth-child(3) { top: 50%; left: 2%; width: 90px; animation-duration: 22s; animation-delay: 4s; }
+  .bg-friend:nth-child(4) { top: 75%; right: 5%; width: 80px; animation-duration: 26s; animation-delay: 8s; }
+  .bg-friend:nth-child(5) { top: 35%; left: 50%; width: 70px; animation-duration: 30s; animation-delay: 12s; }
+  .floating-heart { position: fixed; pointer-events: none; z-index: 0; opacity: 0.08; font-size: 2rem; animation: float-heart 15s ease-in-out infinite; }
+  @keyframes float-heart { 0%,100% { transform: translateY(0) scale(1); opacity: 0.08; } 50% { transform: translateY(-40px) scale(1.2); opacity: 0.15; } }
+  .floating-heart:nth-child(6) { top: 10%; left: 80%; animation-duration: 18s; }
+  .floating-heart:nth-child(7) { top: 60%; left: 15%; animation-duration: 22s; animation-delay: 5s; }
+  .floating-heart:nth-child(8) { top: 85%; left: 70%; animation-duration: 20s; animation-delay: 10s; }
+  .floating-heart:nth-child(9) { top: 30%; left: 25%; animation-duration: 25s; animation-delay: 3s; }
+  .sparkle { position: fixed; pointer-events: none; z-index: 0; width: 6px; height: 6px; border-radius: 50%; opacity: 0.2; animation: sparkle 10s ease-in-out infinite; }
+  .sparkle.pink { background: var(--soft-pink); } .sparkle.sage { background: var(--sage); }
+  @keyframes sparkle { 0%,100% { transform: scale(1); opacity: 0.2; } 50% { transform: scale(2); opacity: 0.4; } }
+  .sparkle:nth-child(10) { top: 15%; left: 40%; animation-duration: 12s; }
+  .sparkle:nth-child(11) { top: 45%; left: 85%; animation-duration: 14s; animation-delay: 4s; }
+  .sparkle:nth-child(12) { top: 70%; left: 30%; animation-duration: 11s; animation-delay: 7s; }
+  .sparkle:nth-child(13) { top: 25%; left: 60%; animation-duration: 16s; animation-delay: 2s; }
+
+  header { text-align: center; padding: 70px 20px 40px; position: relative; z-index: 1; }
+  header::before { content: ""; position: absolute; top: 25px; left: 50%; transform: translateX(-50%); width: 60px; height: 2px; background: linear-gradient(90deg, transparent, var(--sage), transparent); border-radius: 2px; }
+  header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 10vw, 4.5rem); font-weight: 400; color: var(--deep-rose); letter-spacing: 1px; margin-bottom: 10px; line-height: 1.05; }
+  header .subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.1rem, 4.5vw, 1.4rem); color: var(--text-light); letter-spacing: 1px; margin-top: 8px; }
+  header .divider { margin-top: 20px; color: var(--sage); font-size: 1.2rem; letter-spacing: 10px; opacity: 0.6; }
+
+  .gallery-section { width: 100%; overflow: hidden; padding: 30px 0; position: relative; z-index: 1; }
+  .carousel { display: flex; width: max-content; animation: scroll-left 80s linear infinite; will-change: transform; }
+  .carousel.reverse { animation: scroll-right 90s linear infinite; margin-top: 14px; }
+  .carousel:hover, .carousel:active { animation-play-state: paused; }
+  .carousel img { width: 180px; height: 180px; object-fit: cover; border-radius: 16px; margin-right: 12px; flex-shrink: 0; background: var(--soft-pink); cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease; box-shadow: 0 8px 24px rgba(74, 59, 66, 0.1), 0 2px 6px rgba(74, 59, 66, 0.06); -webkit-touch-callout: none; user-select: none; }
+  .carousel img:hover, .carousel img:active { transform: scale(1.05) translateY(-2px); box-shadow: 0 16px 40px rgba(74, 59, 66, 0.15), 0 4px 12px rgba(74, 59, 66, 0.08); }
+  @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+  .envelope-section { display: flex; justify-content: center; align-items: center; padding: 60px 20px 40px; position: relative; z-index: 1; }
+  .envelope-wrapper { position: relative; width: 200px; height: 140px; cursor: pointer; transition: transform 0.3s ease; touch-action: manipulation; filter: drop-shadow(0 12px 24px rgba(74, 59, 66, 0.12)) drop-shadow(0 4px 8px rgba(74, 59, 66, 0.08)); }
+  .envelope-wrapper:active { transform: scale(0.96); }
+  .envelope-body { position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #e8c4d0 0%, #d4a5b5 100%); border-radius: 4px 4px 12px 12px; overflow: hidden; }
+  .envelope-flap { position: absolute; top: 0; left: 0; width: 100%; height: 55%; background: linear-gradient(135deg, #d4a5b5 0%, #c9a9b6 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 4; }
+  .envelope-front { position: absolute; bottom: 0; left: 0; width: 100%; height: 60%; background: linear-gradient(180deg, #d4a5b5 0%, #c9a9b6 100%); clip-path: polygon(0 100%, 50% 0, 100% 100%); z-index: 3; }
+  .envelope-seal { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background: var(--deep-rose); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease, opacity 0.3s ease; }
+  .envelope-peek { position: absolute; bottom: 8px; left: 12px; width: calc(100% - 24px); height: 65%; background: linear-gradient(180deg, #fff 0%, #fffafc 100%); z-index: 2; transition: transform 0.5s 0.15s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 4px 4px 0 0; display: flex; align-items: center; justify-content: center; box-shadow: 0 -2px 8px rgba(0,0,0,0.04); }
+  .envelope-peek-text { font-size: 1.6rem; opacity: 0.6; }
+  .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+  .envelope-wrapper.open .envelope-seal { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+  .envelope-wrapper.open .envelope-peek { transform: translateY(-35px); }
+  .envelope-hint { text-align: center; margin-top: 14px; font-size: 0.85rem; color: var(--sage); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-shadow: 0 1px 2px rgba(255,255,255,0.8); }
+
+  .letter-overlay { position: fixed; inset: 0; background: rgba(74, 59, 66, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 200; display: none; justify-content: center; align-items: center; padding: 20px; opacity: 0; transition: opacity 0.4s ease; }
+  .letter-overlay.active { display: flex; opacity: 1; }
+  .letter-sheet { background: linear-gradient(180deg, #fff 0%, #fffafc 100%); width: 100%; max-width: 600px; height: 100%; max-height: 85vh; border-radius: 20px; padding: 40px 32px; box-shadow: 0 24px 80px rgba(0,0,0,0.15); position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; transform: scale(0.85) translateY(20px); transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .letter-overlay.active .letter-sheet { transform: scale(1) translateY(0); }
+  .letter-close { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; background: var(--sage-light); color: var(--text-dark); font-size: 1.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; z-index: 10; transition: background 0.2s, transform 0.2s; touch-action: manipulation; }
+  .letter-close:active { transform: scale(0.9); background: var(--sage); }
+  .letter-content { font-family: 'Inter', sans-serif; font-size: 1.05rem; line-height: 1.85; color: var(--text-dark); padding-top: 20px; }
+  .letter-content p { margin-bottom: 1.2em; }
+  .letter-signature { font-family: 'Playfair Display', serif; font-style: italic; color: var(--deep-rose); font-size: 1.15rem; margin-top: 30px; }
+
+  .rings-section { display: flex; justify-content: center; gap: 50px; padding: 40px 20px 60px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .ring-card { text-align: center; cursor: pointer; transition: transform 0.3s ease; width: 140px; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; position: relative; }
+  .ring-card:active { transform: scale(0.95); }
+  .ring-icon { width: 130px; height: 130px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; box-shadow: 0 8px 28px var(--shadow), 0 0 0 4px rgba(181, 212, 197, 0.25), 0 4px 12px rgba(74, 59, 66, 0.06); transition: box-shadow 0.3s ease, transform 0.3s ease; position: relative; overflow: hidden; }
+  .ring-icon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8) 0%, transparent 60%); pointer-events: none; }
+  .ring-card:hover .ring-icon, .ring-card:active .ring-icon { box-shadow: 0 12px 40px rgba(74, 59, 66, 0.08), 0 0 0 6px rgba(181, 212, 197, 0.35), 0 6px 16px rgba(74, 59, 66, 0.1); transform: translateY(-4px); }
+  .ring-label { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; font-family: 'Playfair Display', serif; }
+  .ring-cta { font-size: 0.9rem; font-weight: 600; color: var(--deep-rose); letter-spacing: 0.5px; animation: pulse 2.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.05); } }
+
+  .kon-container { position: fixed; bottom: 20px; right: -60px; z-index: 50; cursor: pointer; touch-action: manipulation; transition: right 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15)); }
+  .kon-container:hover, .kon-container.active { right: 10px; }
+  .kon-img { width: 120px; height: auto; display: block; transition: transform 0.3s ease; }
+  .kon-container:active .kon-img { transform: scale(1.1); }
+  .kon-bubble { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) scale(0); background: var(--white); padding: 12px 20px; border-radius: 20px 20px 4px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--deep-rose); white-space: nowrap; opacity: 0; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); margin-bottom: 10px; pointer-events: none; }
+  .kon-bubble::after { content: ""; position: absolute; bottom: -8px; right: 20px; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 10px solid var(--white); }
+  .kon-container.active .kon-bubble { transform: translateX(-50%) scale(1); opacity: 1; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(74, 59, 66, 0.88); z-index: 100; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .modal-overlay.active { display: flex; }
+  .modal-box { position: relative; width: 90vw; max-width: 380px; background: var(--white); border-radius: 24px; padding: 36px 28px; text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,0.2); animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-box h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--deep-rose); margin-bottom: 8px; }
+  .modal-box p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 24px; }
+  .modal-buttons { display: flex; gap: 12px; justify-content: center; flex-direction: column; }
+  .modal-btn { padding: 14px 24px; border-radius: 50px; font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; border: none; width: 100%; touch-action: manipulation; }
+  .modal-btn.primary { background: linear-gradient(135deg, var(--deep-rose), var(--dusty-rose)); color: var(--white); box-shadow: 0 4px 16px rgba(183, 110, 121, 0.25); }
+  .modal-btn.primary:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(183, 110, 121, 0.2); }
+  .modal-btn.secondary { background: var(--sage-light); color: var(--text-dark); border: 1.5px solid var(--sage); }
+  .modal-btn.secondary:active { background: var(--sage); color: var(--white); transform: scale(0.98); }
+  .modal-close { position: absolute; top: 12px; right: 16px; font-size: 1.6rem; color: var(--text-light); cursor: pointer; line-height: 1; background: none; border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.2s; touch-action: manipulation; }
+  .modal-close:active { background: var(--sage-light); color: var(--deep-rose); }
+
+  .viewer-modal { display: none; position: fixed; inset: 0; background: rgba(10, 10, 10, 0.92); z-index: 101; justify-content: center; align-items: center; padding: 0; }
+  .viewer-modal.active { display: flex; }
+  .viewer-content { position: relative; width: 100vw; height: 100vh; background: #111; overflow: hidden; }
+  .viewer-close { position: absolute; top: 16px; right: 20px; color: var(--white); font-size: 2rem; cursor: pointer; z-index: 10; line-height: 1; background: rgba(255,255,255,0.1); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); border: none; touch-action: manipulation; }
+  #stl-viewer { width: 100%; height: 100%; }
+  .viewer-label { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.7); font-size: 0.85rem; pointer-events: none; background: rgba(0,0,0,0.4); padding: 6px 16px; border-radius: 20px; backdrop-filter: blur(4px); }
+
+  .photo-modal { display: none; position: fixed; inset: 0; background: rgba(10, 10, 10, 0.92); z-index: 101; justify-content: center; align-items: center; padding: 20px; }
+  .photo-modal.active { display: flex; }
+  .photo-content { position: relative; max-width: 90vw; max-height: 85vh; }
+  .photo-content img { max-width: 100%; max-height: 85vh; border-radius: 12px; box-shadow: 0 24px 64px rgba(0,0,0,0.3); display: block; }
+  .photo-close { position: absolute; top: -44px; right: 0; color: var(--white); font-size: 2rem; cursor: pointer; background: none; border: none; width: 40px; height: 40px; touch-action: manipulation; }
+
+  footer { text-align: center; padding: 40px 20px 60px; position: relative; z-index: 1; }
+  footer .date-line { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--dusty-rose); letter-spacing: 2px; opacity: 0.8; }
+  footer .divider { color: var(--sage); font-size: 1rem; letter-spacing: 8px; margin-bottom: 12px; opacity: 0.5; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: clamp(2rem, 11vw, 3rem); }
+    .carousel img { width: 150px; height: 150px; box-shadow: 0 6px 18px rgba(74, 59, 66, 0.1), 0 2px 4px rgba(74, 59, 66, 0.06); }
+    .rings-section { gap: 30px; }
+    .ring-icon { width: 110px; height: 110px; }
+    .letter-sheet { padding: 32px 24px; border-radius: 16px; }
+    .letter-content { font-size: 1rem; }
+    .modal-box { padding: 28px 24px; }
+    .modal-buttons { flex-direction: column; }
+    .bg-friend { opacity: 0.06; width: 70px; }
+    .floating-heart { font-size: 1.5rem; }
+    .kon-container { right: -50px; }
+    .kon-container:hover, .kon-container.active { right: 5px; }
+    .kon-img { width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+  <svg class="bg-friend" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#c9a9b6">
+      <ellipse cx="100" cy="90" rx="55" ry="45"/><ellipse cx="70" cy="70" rx="22" ry="20"/><ellipse cx="130" cy="70" rx="22" ry="20"/>
+      <circle cx="80" cy="65" r="4" fill="#4a3b42"/><circle cx="120" cy="65" r="4" fill="#4a3b42"/>
+      <circle cx="78" cy="63" r="1.5" fill="#fff"/><circle cx="118" cy="63" r="1.5" fill="#fff"/>
+      <ellipse cx="100" cy="78" rx="8" ry="5"/>
+      <path d="M60 85 Q45 75 50 95 Q55 105 65 95" stroke="#c9a9b6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M140 85 Q155 75 150 95 Q145 105 135 95" stroke="#c9a9b6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M100 95 Q100 110 100 115" stroke="#c9a9b6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="125" rx="18" ry="12"/>
+    </g>
+  </svg>
+  <svg class="bg-friend" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#c9a9b6">
+      <ellipse cx="100" cy="95" rx="50" ry="40"/><ellipse cx="100" cy="55" rx="35" ry="30"/>
+      <circle cx="85" cy="50" r="4" fill="#4a3b42"/><circle cx="115" cy="50" r="4" fill="#4a3b42"/>
+      <circle cx="83" cy="48" r="1.5" fill="#fff"/><circle cx="113" cy="48" r="1.5" fill="#fff"/>
+      <ellipse cx="100" cy="62" rx="10" ry="6" fill="#e8c4d0"/>
+      <path d="M60 70 Q50 60 55 80" stroke="#c9a9b6" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M140 70 Q150 60 145 80" stroke="#c9a9b6" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="130" rx="15" ry="10"/>
+    </g>
+  </svg>
+  <svg class="bg-friend" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#c9a9b6">
+      <ellipse cx="100" cy="90" rx="55" ry="45"/><ellipse cx="70" cy="70" rx="22" ry="20"/><ellipse cx="130" cy="70" rx="22" ry="20"/>
+      <circle cx="80" cy="65" r="4" fill="#4a3b42"/><circle cx="120" cy="65" r="4" fill="#4a3b42"/>
+      <circle cx="78" cy="63" r="1.5" fill="#fff"/><circle cx="118" cy="63" r="1.5" fill="#fff"/>
+      <ellipse cx="100" cy="78" rx="8" ry="5"/>
+      <path d="M60 85 Q45 75 50 95 Q55 105 65 95" stroke="#c9a9b6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M140 85 Q155 75 150 95 Q145 105 135 95" stroke="#c9a9b6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M100 95 Q100 110 100 115" stroke="#c9a9b6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="125" rx="18" ry="12"/>
+    </g>
+  </svg>
+  <svg class="bg-friend" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#c9a9b6">
+      <ellipse cx="100" cy="95" rx="50" ry="40"/><ellipse cx="100" cy="55" rx="35" ry="30"/>
+      <circle cx="85" cy="50" r="4" fill="#4a3b42"/><circle cx="115" cy="50" r="4" fill="#4a3b42"/>
+      <circle cx="83" cy="48" r="1.5" fill="#fff"/><circle cx="113" cy="48" r="1.5" fill="#fff"/>
+      <ellipse cx="100" cy="62" rx="10" ry="6" fill="#e8c4d0"/>
+      <path d="M60 70 Q50 60 55 80" stroke="#c9a9b6" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M140 70 Q150 60 145 80" stroke="#c9a9b6" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="130" rx="15" ry="10"/>
+    </g>
+  </svg>
+  <svg class="bg-friend" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#c9a9b6">
+      <ellipse cx="100" cy="90" rx="55" ry="45"/><ellipse cx="70" cy="70" rx="22" ry="20"/><ellipse cx="130" cy="70" rx="22" ry="20"/>
+      <circle cx="80" cy="65" r="4" fill="#4a3b42"/><circle cx="120" cy="65" r="4" fill="#4a3b42"/>
+      <circle cx="78" cy="63" r="1.5" fill="#fff"/><circle cx="118" cy="63" r="1.5" fill="#fff"/>
+      <ellipse cx="100" cy="78" rx="8" ry="5"/>
+      <path d="M60 85 Q45 75 50 95 Q55 105 65 95" stroke="#c9a9b6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M140 85 Q155 75 150 95 Q145 105 135 95" stroke="#c9a9b6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M100 95 Q100 110 100 115" stroke="#c9a9b6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="125" rx="18" ry="12"/>
+    </g>
+  </svg>
+
+  <div class="floating-heart">💕</div><div class="floating-heart">💖</div><div class="floating-heart">💗</div><div class="floating-heart">💝</div>
+  <div class="sparkle pink"></div><div class="sparkle sage"></div><div class="sparkle pink"></div><div class="sparkle sage"></div>
+
+  <header>
+    <h1>HAPPY ANNIVERSARY</h1>
+    <div class="subtitle">For my love, from your IV</div>
+    <div class="divider">✦ ✦ ✦</div>
+  </header>
+
+  <section class="gallery-section">
+    <div class="carousel" id="carousel-1">
+      <img src="./photos/100_0003.JPG" alt="" loading="eager">
+      <img src="./photos/459E.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_0265.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_0621.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_0628.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_0938.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_1145.jpg" alt="" loading="eager">
+      <img src="./photos/IMG_1514.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_2024.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_2223.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_3254.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_3255.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_3669.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_3839.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_4079.PNG" alt="" loading="eager">
+      <img src="./photos/100_0003.JPG" alt="" loading="eager">
+      <img src="./photos/459E.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_0265.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_0621.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_0628.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_0938.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_1145.jpg" alt="" loading="eager">
+      <img src="./photos/IMG_1514.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_2024.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_2223.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_3254.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_3255.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_3669.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_3839.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_4079.PNG" alt="" loading="eager">
+    </div>
+    <div class="carousel reverse" id="carousel-2">
+      <img src="./photos/IMG_4515.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_4526.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_5090.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_6133.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_6266.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_6416.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_6471.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_6488.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_7311.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_7774.jpg" alt="" loading="eager">
+      <img src="./photos/IMG_8060.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_8170.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_8178.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_8352.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_8981.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_4515.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_4526.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_5090.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_6133.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_6266.JPG" alt="" loading="eager">
+      <img src="./photos/IMG_6416.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_6471.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_6488.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_7311.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_7774.jpg" alt="" loading="eager">
+      <img src="./photos/IMG_8060.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_8170.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_8178.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_8352.jpeg" alt="" loading="eager">
+      <img src="./photos/IMG_8981.jpeg" alt="" loading="eager">
+    </div>
+  </section>
+
+  <section class="envelope-section">
+    <div class="envelope-wrapper" id="envelope">
+      <div class="envelope-body">
+        <div class="envelope-front"></div>
+        <div class="envelope-peek"><div class="envelope-peek-text">💕</div></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">💌</div>
+      </div>
+      <div class="envelope-hint">Open me</div>
+    </div>
+  </section>
+
+  <div class="letter-overlay" id="letter-overlay">
+    <div class="letter-sheet">
+      <button class="letter-close" id="letter-close">&times;</button>
+      <div class="letter-content">
+        <p>And just like that 4 YEARS MY LOVE!!! Time just keeps flying and flying we're gonna have to measure it with MACH numbers now XD (jkjkjk). I really hope this caught you by surprise (and that it works) it was a fun challenge.</p>
+        <p>Anyways I am beyond lucky to be able to call you mine and am beyond proud of your for what you have accomplished so far. IV year down and Year 4 completed WHAT A BEGINNING TO SUMMER YOU'RE AMAZING BABY.</p>
+        <p>I cannot wait to see you walk real soon you earned it bb. I know the road ahead looks interesting and uncertain, but when does it not. You have my support in anything always and I want you to know that, I'll even help with the job search!</p>
+        <p>It does not matter whatever we are doing, we could be living crazy at coachella or plopped on the couch/bed your company is all I need. I love how you keep your whimsiness and egg mine on, my lil goofball. I hope today was wonderful for you as I already know it was for me :D I love you so much I'm just excited about thinking of you I LOVE YOU HAPPY ANNIVERS4RY!!!</p>
+        <p>P.S. check out those bubbles, taking a trip to arcadia real soon</p>
+        <p class="letter-signature">Love you dearly,<br>Cesar IV</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="rings-section">
+    <div class="ring-card" data-photo="./ring1.jpg" data-model="./ring1.stl" data-name="1">
+      <div class="ring-icon">
+        <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
+          <ellipse cx="50" cy="50" rx="35" ry="35" stroke="#c9a9b6" stroke-width="6" fill="none"/>
+          <ellipse cx="50" cy="50" rx="35" ry="35" stroke="#d4a5b5" stroke-width="2" fill="none" opacity="0.5"/>
+          <path d="M50 15 Q55 15 60 18" stroke="#b76e79" stroke-width="2" fill="none" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="ring-label">1</div>
+      <div class="ring-cta">You just have me wrapped around ya lil finger!</div>
+    </div>
+    <div class="ring-card" data-photo="./ring2.jpg" data-model="./ring2.stl" data-name="2">
+      <div class="ring-icon">
+        <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
+          <ellipse cx="50" cy="55" rx="32" ry="32" stroke="#c9a9b6" stroke-width="5" fill="none"/>
+          <path d="M42 23 L50 15 L58 23 L54 31 L46 31 Z" fill="#b76e79" stroke="#9e5a6a" stroke-width="1.5"/>
+          <path d="M46 25 L50 20 L54 25" stroke="#fff" stroke-width="1" opacity="0.4" fill="none"/>
+          <circle cx="50" cy="24" r="3" fill="#fff" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="ring-label">2</div>
+      <div class="ring-cta">no words here, but look closely and it says something ;)</div>
+    </div>
+  </section>
+
+  <div class="kon-container" id="kon">
+    <div class="kon-bubble">I love you ❤️</div>
+    <img src="./kon.png" alt="Kon" class="kon-img">
+  </div>
+
+  <footer>
+    <div class="divider">✦ ✦ ✦</div>
+    <div class="date-line">June 5, 2026</div>
+  </footer>
+
+  <div class="modal-overlay" id="choice-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="choice-close">&times;</button>
+      <h3 id="choice-title">Ring Name</h3>
+      <p>How would you like to see it?</p>
+      <div class="modal-buttons">
+        <button class="modal-btn secondary" id="btn-photo">View Design</button>
+        <button class="modal-btn primary" id="btn-model">View 3D Model</button>
+      </div>
+    </div>
+  </div>
+  <div class="photo-modal" id="photo-modal">
+    <div class="photo-content">
+      <button class="photo-close" id="photo-close">&times;</button>
+      <img id="photo-img" src="" alt="Ring Design">
+    </div>
+  </div>
+  <div class="viewer-modal" id="viewer-modal">
+    <div class="viewer-content">
+      <button class="viewer-close" id="viewer-close">&times;</button>
+      <div id="stl-viewer"></div>
+      <div class="viewer-label" id="viewer-label">Drag to rotate • Scroll to zoom</div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const envelope = document.getElementById('envelope');
+    const letterOverlay = document.getElementById('letter-overlay');
+    const letterClose = document.getElementById('letter-close');
+    envelope.addEventListener('click', () => { if (envelope.classList.contains('open')) return; envelope.classList.add('open'); setTimeout(() => { letterOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }, 500); });
+    function closeLetter() { letterOverlay.classList.remove('active'); document.body.style.overflow = ''; setTimeout(() => { envelope.classList.remove('open'); }, 300); }
+    letterClose.addEventListener('click', closeLetter);
+    letterOverlay.addEventListener('click', e => { if (e.target === letterOverlay) closeLetter(); });
+
+    const kon = document.getElementById('kon');
+    kon.addEventListener('click', () => { kon.classList.toggle('active'); });
+    setTimeout(() => { kon.classList.add('active'); setTimeout(() => { kon.classList.remove('active'); }, 2000); }, 3000);
+
+    const choiceModal = document.getElementById('choice-modal');
+    const photoModal = document.getElementById('photo-modal');
+    const viewerModal = document.getElementById('viewer-modal');
+    const choiceTitle = document.getElementById('choice-title');
+    const photoImg = document.getElementById('photo-img');
+    const btnPhoto = document.getElementById('btn-photo');
+    const btnModel = document.getElementById('btn-model');
+    let currentModelUrl = '', currentPhotoUrl = '', currentName = '';
+
+    document.querySelectorAll('.ring-card').forEach(card => {
+      card.addEventListener('click', () => {
+        currentModelUrl = card.dataset.model;
+        currentPhotoUrl = card.dataset.photo;
+        currentName = card.dataset.name;
+        choiceTitle.textContent = currentName;
+        choiceModal.classList.add('active');
+      });
+    });
+    btnPhoto.addEventListener('click', () => { choiceModal.classList.remove('active'); photoImg.src = currentPhotoUrl; photoModal.classList.add('active'); });
+    btnModel.addEventListener('click', () => { choiceModal.classList.remove('active'); viewerModal.classList.add('active'); document.body.style.overflow = 'hidden'; if (!renderer) initViewer(); const rect = viewerContainer.getBoundingClientRect(); camera.aspect = rect.width / rect.height; camera.updateProjectionMatrix(); renderer.setSize(rect.width, rect.height); loadSTL(currentModelUrl, currentName); });
+    document.getElementById('choice-close').addEventListener('click', () => choiceModal.classList.remove('active'));
+    document.getElementById('photo-close').addEventListener('click', () => photoModal.classList.remove('active'));
+    document.getElementById('viewer-close').addEventListener('click', () => { viewerModal.classList.remove('active'); document.body.style.overflow = ''; });
+    choiceModal.addEventListener('click', e => { if (e.target === choiceModal) choiceModal.classList.remove('active'); });
+    photoModal.addEventListener('click', e => { if (e.target === photoModal) photoModal.classList.remove('active'); });
+    viewerModal.addEventListener('click', e => { if (e.target === viewerModal) { viewerModal.classList.remove('active'); document.body.style.overflow = ''; } });
+
+    const viewerContainer = document.getElementById('stl-viewer');
+    let scene, camera, renderer, controls, currentMesh;
+    function initViewer() {
+      scene = new THREE.Scene(); scene.background = new THREE.Color(0x111111);
+      camera = new THREE.PerspectiveCamera(45, viewerContainer.clientWidth / viewerContainer.clientHeight, 0.1, 1000); camera.position.set(0, 0, 50);
+      renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(viewerContainer.clientWidth, viewerContainer.clientHeight); renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); viewerContainer.appendChild(renderer.domElement);
+      const ambient = new THREE.AmbientLight(0xffffff, 0.6); scene.add(ambient);
+      const dir = new THREE.DirectionalLight(0xffffff, 1); dir.position.set(10, 10, 10); scene.add(dir);
+      const pt = new THREE.PointLight(0xffffff, 0.5); pt.position.set(-10, -10, 10); scene.add(pt);
+      controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.dampingFactor = 0.05; controls.autoRotate = true; controls.autoRotateSpeed = 2.0; animate();
+    }
+    function animate() { requestAnimationFrame(animate); if (controls) controls.update(); if (renderer && scene && camera) renderer.render(scene, camera); }
+    function loadSTL(url, name) {
+      const loader = new STLLoader();
+      loader.load(url, (geometry) => {
+        if (currentMesh) { scene.remove(currentMesh); currentMesh.geometry.dispose(); currentMesh.material.dispose(); }
+        const material = new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.9, roughness: 0.15 });
+        currentMesh = new THREE.Mesh(geometry, material); geometry.computeBoundingBox();
+        const center = geometry.boundingBox.getCenter(new THREE.Vector3()); const size = geometry.boundingBox.getSize(new THREE.Vector3()); const maxDim = Math.max(size.x, size.y, size.z); const scale = 30 / maxDim;
+        currentMesh.position.sub(center); currentMesh.scale.set(scale, scale, scale); scene.add(currentMesh);
+        document.getElementById('viewer-label').textContent = `${name} • Drag to rotate • Scroll to zoom`;
+      }, undefined, (err) => { console.error(err); document.getElementById('viewer-label').textContent = 'Error loading model. Check file path.'; });
+    }
+    window.addEventListener('resize', () => { if (!renderer || !viewerModal.classList.contains('active')) return; const rect = viewerContainer.getBoundingClientRect(); camera.aspect = rect.width / rect.height; camera.updateProjectionMatrix(); renderer.setSize(rect.width, rect.height); });
+  </script>
+</body>
+</html>
